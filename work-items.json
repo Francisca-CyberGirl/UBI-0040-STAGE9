@@ -1,0 +1,96 @@
+{
+  "work_items": [
+    {
+      "rule_id": "GDPR-A33",
+      "jurisdiction": "EU",
+      "obligation_type": "regulator_notification",
+      "population_affected": 620,
+      "deadline_utc": "2026-07-16T07:05:00Z",
+      "recipient": "EU supervisory authority (via Meridian Care Ireland Ltd)",
+      "owner": "DPO",
+      "status": "pending",
+      "dependency": null
+    },
+    {
+      "rule_id": "GDPR-A34",
+      "jurisdiction": "EU",
+      "obligation_type": "subject_communication",
+      "population_affected": 214,
+      "deadline_utc": null,
+      "recipient": "affected EU data subjects (high-risk subset)",
+      "owner": "DPO",
+      "status": "pending",
+      "dependency": "without undue delay; coordinate with GDPR-A33 notice"
+    },
+    {
+      "rule_id": "NDPA-S40",
+      "jurisdiction": "Nigeria",
+      "obligation_type": "regulator_notification",
+      "population_affected": 1280,
+      "deadline_utc": "2026-07-16T07:05:00Z",
+      "recipient": "Nigeria Data Protection Commission",
+      "owner": "DPO",
+      "status": "pending",
+      "dependency": null
+    },
+    {
+      "rule_id": "NDPA-S40-SUBJECT",
+      "jurisdiction": "Nigeria",
+      "obligation_type": "subject_communication",
+      "population_affected": 506,
+      "deadline_utc": null,
+      "recipient": "affected Nigeria data subjects (high-risk subset)",
+      "owner": "DPO",
+      "status": "pending",
+      "dependency": "without undue delay; coordinate with NDPA-S40 notice"
+    },
+    {
+      "rule_id": "CA-1798.82",
+      "jurisdiction": "California",
+      "obligation_type": "consumer_notification",
+      "population_affected": 542,
+      "deadline_utc": "2026-08-12T07:05:00Z",
+      "recipient": "affected California residents",
+      "owner": "General Counsel",
+      "status": "pending",
+      "dependency": null
+    },
+    {
+      "rule_id": "CA-1798.82(f)",
+      "jurisdiction": "California",
+      "obligation_type": "ag_sample_notice",
+      "population_affected": 542,
+      "deadline_utc": "2026-08-27T07:05:00Z",
+      "recipient": "California Attorney General",
+      "owner": "General Counsel",
+      "status": "pending",
+      "dependency": "depends on CA-1798.82 consumer notice completion"
+    },
+    {
+      "rule_id": "CONTRACT-PROCESSOR",
+      "jurisdiction": "N/A",
+      "obligation_type": "processor_contract_notice",
+      "population_affected": null,
+      "deadline_utc": "2026-07-14T07:05:00Z",
+      "actual_utc": "2026-07-13T09:15:00Z",
+      "breached": false,
+      "recipient": "Meridian Care (controller)",
+      "owner": "CloudHarbor Inc",
+      "status": "met",
+      "dependency": null,
+      "assumption": "confirmed_customer_data_impact timestamp is not stated in the evidence pack; selected_basis is a documented stand-in, not fact",
+      "selected_basis": "controller_awareness_as_proxy",
+      "sensitivity": {
+        "processor_own_detection": {
+          "deadline_utc": "2026-07-13T23:50:00Z",
+          "breached": false
+        },
+        "controller_awareness_as_proxy": {
+          "deadline_utc": "2026-07-14T07:05:00Z",
+          "breached": false
+        }
+      }
+    }
+  ],
+  "source": "breach_engine.engine"
+}

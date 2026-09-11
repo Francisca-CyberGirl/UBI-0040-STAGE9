@@ -1,0 +1,26 @@
+{
+  "case_id": "V6",
+  "input": {
+    "awareness_utc": "2026-07-13T10:05:00Z",
+    "california_unique": 590,
+    "encryption_key_acquired": true,
+    "eu_unique": 620,
+    "nigeria_unique": 1280
+  },
+  "computed": {
+    "gdpr_article_33_deadline_utc": "2026-07-16T10:05:00Z",
+    "ndpa_section_40_deadline_utc": "2026-07-16T10:05:00Z",
+    "california_consumer_deadline_utc": "2026-08-12T10:05:00Z",
+    "california_ag_sample_required": true,
+    "california_ag_deadline_basis": "consumer_notice_plus_15_calendar_days",
+    "california_ag_deadline_utc": "2026-08-27T10:05:00Z"
+  },
+  "expected": {
+    "california_ag_deadline_basis": "consumer_notice_plus_15_calendar_days",
+    "california_ag_sample_required": true,
+    "california_consumer_deadline_utc": "2026-08-12T10:05:00Z",
+    "gdpr_article_33_deadline_utc": "2026-07-16T10:05:00Z",
+    "ndpa_section_40_deadline_utc": "2026-07-16T10:05:00Z"
+  },
+  "match": true
+}

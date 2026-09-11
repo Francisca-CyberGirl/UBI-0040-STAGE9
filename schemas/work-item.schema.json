@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WorkItem",
+  "type": "object",
+  "required": ["rule_id", "jurisdiction", "obligation_type", "status"],
+  "properties": {
+    "rule_id": {"type": "string", "description": "Traces to rules/authority-config.json"},
+    "jurisdiction": {"type": "string"},
+    "obligation_type": {
+      "type": "string",
+      "enum": ["regulator_notification", "subject_communication", "consumer_notification",
+               "ag_sample_notice", "processor_contract_notice"]
+    },
+    "population_affected": {"type": ["integer", "null"]},
+    "deadline_utc": {"type": ["string", "null"], "format": "date-time"},
+    "recipient": {"type": "string"},
+    "owner": {"type": "string"},
+    "status": {"type": "string", "enum": ["pending", "met", "late"]},
+    "dependency": {"type": ["string", "null"]}
+  }
+}

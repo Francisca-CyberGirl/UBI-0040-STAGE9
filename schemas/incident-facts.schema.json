@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IncidentFacts",
+  "type": "object",
+  "required": ["controller", "processor", "events", "encryption_key_acquired"],
+  "properties": {
+    "controller": {"type": "string"},
+    "processor": {"type": "string"},
+    "eu_representative": {"type": "string"},
+    "events": {
+      "type": "object",
+      "required": ["occurrence_utc", "awareness_utc"],
+      "properties": {
+        "occurrence_utc": {"type": "string", "format": "date-time"},
+        "detection_edr_utc": {"type": "string", "format": "date-time"},
+        "awareness_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Controlling awareness event. Not the same as detection - detection without confirmed access/personal-data identification does not start a clock."
+        },
+        "processor_detected_utc": {"type": "string", "format": "date-time"},
+        "processor_notified_controller_utc": {"type": "string", "format": "date-time"},
+        "processor_contract_notice_hours": {"type": "number"}
+      }
+    },
+    "encryption_key_acquired": {
+      "type": "boolean",
+      "description": "True if the actor also obtained the key/credential able to decrypt exfiltrated data. Defeats the encryption safe harbor when true."
+    },
+    "law_enforcement_delay_requested": {"type": "boolean"}
+  }
+}

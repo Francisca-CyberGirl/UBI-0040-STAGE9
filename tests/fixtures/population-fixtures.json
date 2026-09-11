@@ -1,0 +1,81 @@
+{
+  "fixtures": [
+    {
+      "case_id": "P1",
+      "description": "Two rows sharing an overlap_group, both confirmed - dedup to one count, not sum",
+      "in_scope": ["EU"],
+      "rows": [
+        {"jurisdiction": "EU", "overlap_group": "G1", "unique_subjects": "100", "high_risk_subset": "10", "confirmed_exfiltrated": "yes"},
+        {"jurisdiction": "EU", "overlap_group": "G1", "unique_subjects": "100", "high_risk_subset": "10", "confirmed_exfiltrated": "yes"}
+      ],
+      "expected": {"EU": {"confirmed": 100, "lower": 100, "upper": 100, "high_risk_confirmed": 10, "high_risk_upper": 10}}
+    },
+    {
+      "case_id": "P2",
+      "description": "Uncertain-only group counts in upper bound only, never in confirmed/lower",
+      "in_scope": ["EU"],
+      "rows": [
+        {"jurisdiction": "EU", "overlap_group": "G2", "unique_subjects": "50", "high_risk_subset": "5", "confirmed_exfiltrated": "uncertain"}
+      ],
+      "expected": {"EU": {"confirmed": 0, "lower": 0, "upper": 50, "high_risk_confirmed": 0, "high_risk_upper": 5}}
+    },
+    {
+      "case_id": "P3",
+      "description": "Network-disproved group excluded from every bound, including upper",
+      "in_scope": ["California"],
+      "rows": [
+        {"jurisdiction": "California", "overlap_group": "G3", "unique_subjects": "44", "high_risk_subset": "0", "confirmed_exfiltrated": "no"}
+      ],
+      "expected": {}
+    },
+    {
+      "case_id": "P4",
+      "description": "Mixed yes+uncertain rows in the SAME overlap_group - yes wins, group counts as confirmed",
+      "in_scope": ["Nigeria"],
+      "rows": [
+        {"jurisdiction": "Nigeria", "overlap_group": "G4", "unique_subjects": "200", "high_risk_subset": "20", "confirmed_exfiltrated": "yes"},
+        {"jurisdiction": "Nigeria", "overlap_group": "G4", "unique_subjects": "200", "high_risk_subset": "20", "confirmed_exfiltrated": "uncertain"}
+      ],
+      "expected": {"Nigeria": {"confirmed": 200, "lower": 200, "upper": 200, "high_risk_confirmed": 20, "high_risk_upper": 20}}
+    },
+    {
+      "case_id": "P5",
+      "description": "Mixed no+uncertain rows, no 'yes' present - treated as uncertain (upper only), not excluded",
+      "in_scope": ["Nigeria"],
+      "rows": [
+        {"jurisdiction": "Nigeria", "overlap_group": "G5", "unique_subjects": "30", "high_risk_subset": "3", "confirmed_exfiltrated": "no"},
+        {"jurisdiction": "Nigeria", "overlap_group": "G5", "unique_subjects": "30", "high_risk_subset": "3", "confirmed_exfiltrated": "uncertain"}
+      ],
+      "expected": {"Nigeria": {"confirmed": 0, "lower": 0, "upper": 30, "high_risk_confirmed": 0, "high_risk_upper": 3}}
+    },
+    {
+      "case_id": "P6",
+      "description": "Row in a jurisdiction outside in_scope contributes nothing at all",
+      "in_scope": ["EU"],
+      "rows": [
+        {"jurisdiction": "Other US", "overlap_group": "G6", "unique_subjects": "310", "high_risk_subset": "0", "confirmed_exfiltrated": "yes"}
+      ],
+      "expected": {}
+    },
+    {
+      "case_id": "P7",
+      "description": "Two distinct overlap_groups in the same jurisdiction both confirmed - sum across groups, not dedup across groups",
+      "in_scope": ["EU"],
+      "rows": [
+        {"jurisdiction": "EU", "overlap_group": "G7A", "unique_subjects": "620", "high_risk_subset": "214", "confirmed_exfiltrated": "yes"},
+        {"jurisdiction": "EU", "overlap_group": "G7B", "unique_subjects": "85", "high_risk_subset": "0", "confirmed_exfiltrated": "uncertain"}
+      ],
+      "expected": {"EU": {"confirmed": 620, "lower": 620, "upper": 705, "high_risk_confirmed": 214, "high_risk_upper": 214}}
+    },
+    {
+      "case_id": "P8",
+      "description": "unique_subjects differs between duplicate rows in the same overlap_group - take the max, not the sum or the first",
+      "in_scope": ["California"],
+      "rows": [
+        {"jurisdiction": "California", "overlap_group": "G8", "unique_subjects": "500", "high_risk_subset": "50", "confirmed_exfiltrated": "yes"},
+        {"jurisdiction": "California", "overlap_group": "G8", "unique_subjects": "530", "high_risk_subset": "301", "confirmed_exfiltrated": "yes"}
+      ],
+      "expected": {"California": {"confirmed": 530, "lower": 530, "upper": 530, "high_risk_confirmed": 301, "high_risk_upper": 301}}
+    }
+  ]
+}

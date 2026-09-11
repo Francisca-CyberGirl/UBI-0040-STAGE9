@@ -1,0 +1,24 @@
+{
+  "case": "Meridian Care Breach - GRC Advanced 5",
+  "controller": "Meridian Care Ltd",
+  "processor": "CloudHarbor Inc",
+  "eu_representative": "Meridian Care Ireland Ltd",
+  "events": {
+    "occurrence_utc": "2026-07-09T21:14:00Z",
+    "detection_edr_utc": "2026-07-11T18:40:00Z",
+    "detection_note": "Alert queued but not reviewed; did not identify personal data or confirmed access. Does not start any statutory clock.",
+    "awareness_utc": "2026-07-13T07:05:00Z",
+    "awareness_note": "SOC analyst opened the alert and confirmed unauthorized access plus exfiltration evidence. This is the controlling awareness event.",
+    "incident_commander_dpo_paged_utc": "2026-07-13T08:02:00Z",
+    "containment_completed_utc": "2026-07-13T13:20:00Z",
+    "processor_detected_utc": "2026-07-12T23:50:00Z",
+    "processor_notified_controller_utc": "2026-07-13T09:15:00Z",
+    "processor_contract_notice_hours": 24,
+    "processor_notice_deadline_basis": "processor_detection_confirmed_impact_plus_24h"
+  },
+  "encryption_key_acquired": true,
+  "encryption_note": "Actor acquired one encrypted export plus the application service credential able to decrypt fields during normal operation, defeating the encryption safe harbor.",
+  "data_categories_note": "Password hashes use Argon2id. No payment-card numbers or full government identifiers present.",
+  "california_note": "Affected California rows include unencrypted account credentials (email plus password hash) and some medical information. No law-enforcement delay requested.",
+  "law_enforcement_delay_requested": false
+}

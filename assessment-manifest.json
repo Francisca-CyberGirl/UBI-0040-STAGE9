@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "project_id": "GRC-A5",
+  "variant": "V2 / UBI-2026-0040",
+  "candidate_binding": "UBI-2026-0040 / Francisca Umejesi",
+  "assigned_pack": {
+    "file_name": "grc-stage-9-shared-b1.tar.gz",
+    "sha256": "1aba047e715886721bb377fa059c76fa4b554da4eb8c784f7b61b02520b8b9a6",
+    "manifest_signature": "e3e0c425358d4ad9948f8903042d990d2a6be386ba34c38bd4ba3f484dad17be",
+    "verified_before_use": true
+  },
+  "commit": "FILL-40-CHARACTER-GIT-COMMIT-AFTER-YOU-COMMIT-THIS-WORK",
+  "supported_environment": {
+    "os": "Parrot Security 7.0.13",
+    "cpu": "3 cores",
+    "memory_gb": 3,
+    "tool_versions": {
+      "python": "3.13.5",
+      "pytest": "9.1.1"
+    }
+  },
+  "commands": {
+    "provision": "python3 -m venv .venv && source .venv/bin/activate && pip install pytest reportlab",
+    "build": "true",
+    "test": "python3 -m pytest tests/ -q",
+    "clean": "rm -rf .venv .pytest_cache breach-engine/breach_engine/__pycache__ tests/__pycache__"
+  },
+  "results": {
+    "public_tests": {
+      "passed": 36,
+      "failed": 0,
+      "report": "tests/ (pytest -q)"
+    },
+    "runtime_seconds": 0.307217,
+    "peak_memory_mb": null,
+    "output_hashes": {
+      "work-items.json": "83415840849ba7d0a717c4ed0f6f4a4be7c1adb75c6f66a2f989c2929dbd5731",
+      "population-calculation.csv": "e502f4f915508a95a3ae7353f3601a5cbe1f656d06ff5f824106813e12e6dfa9",
+      "deadline-ledger.csv": "4ca0e0b93c812e2056f52323abfec722136f246cf8e4f4218a98de00f8a7b305"
+    }
+  },
+  "inputs": [
+    "input/incident-facts.json",
+    "input/data-inventory.csv",
+    "input/public-fixtures.json",
+    "rules/authority-config.json"
+  ],
+  "outputs": [
+    "work-items.json",
+    "population-calculation.csv",
+    "deadline-ledger.csv",
+    "variant-snapshots/V1.json",
+    "variant-snapshots/V2.json",
+    "variant-snapshots/V3.json",
+    "variant-snapshots/V4.json",
+    "variant-snapshots/V5.json",
+    "variant-snapshots/V6.json",
+    "regulator-notifications/gdpr-article-33-notice.md",
+    "regulator-notifications/ndpa-section-40-notice.md",
+    "regulator-notifications/california-ag-sample-notice.md",
+    "subject-notice.md",
+    "board-memo.pdf",
+    "30-60-90-roadmap.csv"
+  ],
+  "manual_preconditions": [
+    "None beyond the documented provision command."
+  ],
+  "known_limitations": [
+    "EU-B and NG-B population figures are uncertain pending backup-index reconciliation; carried in upper bound only.",
+    "Processor (CloudHarbor) contract-notice clock uses the controller's own awareness time as a stand-in for an unstated 'confirmed customer-data impact' timestamp; flagged as an assumption, not fact.",
+    "GDPR Article 34 / NDPA subject-communication deadlines are qualitative ('without undue delay'), not fixed-hour clocks; the engine reports trigger and scope, not a computed date, for these two rule IDs."
+  ]
+}

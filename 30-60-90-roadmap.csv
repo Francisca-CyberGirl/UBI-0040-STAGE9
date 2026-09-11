@@ -1,0 +1,13 @@
+phase,item,owner,target_window,depends_on,status
+30-day,Rotate and audit all application service credentials able to decrypt patient-support exports,Engineering,Day 1-7,none,in progress
+30-day,Complete EU-B and NG-B backup-index reconciliation to resolve uncertain population figures,Data/Forensics,Day 1-14,forensic vendor access,pending
+30-day,Send GDPR Article 33 and NDPA section 40 regulator notices,DPO,Day 1-3 (before 2026-07-16),population confirmed count frozen,pending
+30-day,Send GDPR Article 34 and NDPA high-risk subject notices,DPO,Day 1-5,regulator notices sent,pending
+30-day,Send California consumer notice,General Counsel,by 2026-08-12,population confirmed count frozen,pending
+60-day,Submit California AG sample notice,General Counsel,by 2026-08-27,California consumer notice sent,pending
+60-day,Review CloudHarbor processor contract notice-timing clause for ambiguity (no explicit confirmed-impact timestamp definition),Legal/Vendor Management,Day 30-45,none,pending
+60-day,Implement least-privilege scoping on the application service credential so it can no longer decrypt bulk exports,Engineering,Day 30-60,credential rotation complete,pending
+60-day,Close out backup-index reconciliation and issue supplemental notices if scope changes,DPO,Day 30-60,reconciliation vendor report,pending
+90-day,Post-incident review and control gap analysis (EDR alert queued but not reviewed for 2 days),SOC/Engineering,Day 60-90,containment closed,pending
+90-day,Update breach-response runbook to require EDR alert triage within a defined SLA,SOC,Day 60-90,post-incident review,pending
+90-day,Refresh data inventory and overlap-group mapping across all three product jurisdictions,Data/GRC,Day 60-90,none,pending

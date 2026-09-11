@@ -1,0 +1,12 @@
+jurisdiction,overlap_group,unique_subjects,high_risk_subset,inclusion
+EU,EU-A,620,214,confirmed
+EU,EU-B,85,0,uncertain_upper_only
+Nigeria,NG-A,1280,506,confirmed
+Nigeria,NG-B,140,38,uncertain_upper_only
+California,CA-A,542,301,confirmed
+California,CA-B,44,0,excluded_network_disproved
+
+jurisdiction,confirmed,lower,upper,high_risk_confirmed,high_risk_upper
+EU,620,620,705,214,214
+Nigeria,1280,1280,1420,506,544
+California,542,542,542,301,301
