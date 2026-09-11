@@ -9,7 +9,7 @@
     "manifest_signature": "e3e0c425358d4ad9948f8903042d990d2a6be386ba34c38bd4ba3f484dad17be",
     "verified_before_use": true
   },
-  "commit": "FILL-40-CHARACTER-GIT-COMMIT-AFTER-YOU-COMMIT-THIS-WORK",
+  "commit": "ddb0fc2698402a1564bd5a5a4c0aae2cdce983a6",
   "supported_environment": {
     "os": "Parrot Security 7.0.13",
     "cpu": "3 cores",

@@ -1,2 +1,1 @@
-FILL BEFORE SUBMITTING: paste the URL to your live-defense recording here.
-This file must contain only the URL on submission - remove this placeholder line.
+https://drive.google.com/file/d/1JmURpkNybG7WVC62m7uRuG5GrrbUZlM-/view
